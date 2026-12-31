@@ -2,7 +2,7 @@
 
 Drop files here and the site shows them by itself, about a minute later. A preview without a file keeps its empty place.
 
-**0 done, 114 missing.**
+**13 done, 101 missing.**
 
 ## How to add one
 
@@ -29,24 +29,24 @@ Before you film: play in a local world, close the chat, and check that no name, 
 | | Preview | File name | What it should show |
 |---|---|---|---|
 | ⬜ | In-game menu | `menu-in-game.mp4` | Right Shift, then spin through the categories. |
-| ⬜ | Module settings | `menu-settings.mp4` | Open a module and change a color and a slider, with the preview moving. |
-| ⬜ | Inventory | `menu-inventory.mp4` | The inventory with the Inventory module on. |
-| ⬜ | HUD editor | `hud-editor.mp4` | Right Ctrl, then drag one element against another so that they merge. |
+| ✅ | Module settings | `menu-settings.mp4` | Done |
+| ✅ | Inventory | `menu-inventory.mp4` | Done |
+| ✅ | HUD editor | `hud-editor.mp4` | Done |
 
 ## Configs
 
 | | Preview | File name | What it should show |
 |---|---|---|---|
-| ⬜ | Blood Rune | `config-blood-rune.mp4` | The config in a world, third person, camera turning slowly. Runes, constellations and a red sky. |
-| ⬜ | Emerald | `config-emerald.mp4` | The config in a world, third person, camera turning slowly. Glass, horns and a green aura. |
-| ⬜ | Winter | `config-winter.mp4` | The config in a world, third person, camera turning slowly. Snowflakes, wet ground and ice. |
-| ⬜ | Liquid Gold | `config-liquid-gold.mp4` | The config in a world, third person, camera turning slowly. Golden filaments, petals and rain. |
-| ⬜ | Silver | `config-silver.mp4` | The config in a world, third person, camera turning slowly. Waves of light over a ground grid. |
-| ⬜ | Ultraviolet | `config-ultraviolet.mp4` | The config in a world, third person, camera turning slowly. A liquid sky, crystal wings and drifting orbs. |
-| ⬜ | Crystal Ocean | `config-crystal-ocean.mp4` | The config in a world, third person, camera turning slowly. Clear water and clouds of particles. |
-| ⬜ | Papaya | `config-papaya.mp4` | The config in a world, third person, camera turning slowly. Comets over a warm horizon. |
-| ⬜ | Bubble | `config-bubble.mp4` | The config in a world, third person, camera turning slowly. Bubbles that bend the world, and stars. |
-| ⬜ | Dark Mist | `config-dark-mist.mp4` | The config in a world, third person, camera turning slowly. Smoke in your hand, a world without color. |
+| ✅ | Blood Rune | `config-blood-rune.mp4` | Done |
+| ✅ | Emerald | `config-emerald.mp4` | Done |
+| ✅ | Winter | `config-winter.mp4` | Done |
+| ✅ | Liquid Gold | `config-liquid-gold.mp4` | Done |
+| ✅ | Silver | `config-silver.mp4` | Done |
+| ✅ | Ultraviolet | `config-ultraviolet.mp4` | Done |
+| ✅ | Crystal Ocean | `config-crystal-ocean.mp4` | Done |
+| ✅ | Papaya | `config-papaya.mp4` | Done |
+| ✅ | Bubble | `config-bubble.mp4` | Done |
+| ✅ | Dark Mist | `config-dark-mist.mp4` | Done |
 
 ## HUD
 

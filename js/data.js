@@ -130,7 +130,7 @@ export const categories = [
   ] },
   { name: 'Settings', icon: 'sliders', text: 'Performance, textures and safety', modules: [
     m('Culling', 'Skips what is hidden behind walls, for more FPS'),
-    m('Texture Resolution', 'Sharper or lighter textures, as you like'),
+    m('Texture Resolution', 'Blocks with fewer pixels, for more FPS'),
     m('Smart Disconnect', 'Asks before you leave a server'),
     m('No Loading Screens', 'Changes worlds without "Downloading terrain"'),
   ] },
