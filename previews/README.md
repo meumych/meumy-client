@@ -2,7 +2,7 @@
 
 Drop files here and the site shows them by itself, about a minute later. A preview without a file keeps its empty place.
 
-**13 done, 101 missing.**
+**38 done, 76 missing.**
 
 ## How to add one
 
@@ -28,7 +28,7 @@ Before you film: play in a local world, close the chat, and check that no name, 
 
 | | Preview | File name | What it should show |
 |---|---|---|---|
-| ⬜ | In-game menu | `menu-in-game.mp4` | Right Shift, then spin through the categories. |
+| ✅ | In-game menu | `menu-in-game.mp4` | Done |
 | ✅ | Module settings | `menu-settings.mp4` | Done |
 | ✅ | Inventory | `menu-inventory.mp4` | Done |
 | ✅ | HUD editor | `hud-editor.mp4` | Done |
@@ -66,16 +66,16 @@ Before you film: play in a local world, close the chat, and check that no name, 
 | ⬜ | Compass | `compass.mp4` | A compass with the direction and degrees. |
 | ⬜ | Potion Effects | `potion-effects.mp4` | Your effects and their duration. |
 | ⬜ | Inventory HUD | `inventory-hud.mp4` | The small inventory filling up as you pick up items. |
-| ⬜ | Music | `music.mp4` | The element while a song plays on Spotify. |
+| ✅ | Music | `music.mp4` | Done |
 | ⬜ | Speedometer | `speedometer.mp4` | How fast you are moving. |
 | ⬜ | Server Address | `server-address.mp4` | The server you are playing on. |
 | ⬜ | Player Count | `player-count.mp4` | How many players are on the server. |
 | ⬜ | Combo Counter | `combo-counter.mp4` | Your hits in a row without being hit. |
 | ⬜ | Reach Display | `reach-display.mp4` | The distance of your last hit. |
-| ⬜ | Bow Accuracy | `bow-accuracy.mp4` | How many of your arrows hit. |
-| ⬜ | Throw Accuracy | `throw-accuracy.mp4` | How many of your throws hit. |
+| ✅ | Bow Accuracy | `bow-accuracy.mp4` | Done |
+| ✅ | Throw Accuracy | `throw-accuracy.mp4` | Done |
 | ⬜ | Boss Bar | `boss-bar.mp4` | The bar while you fight a Wither or the dragon. |
-| ⬜ | Bed Wars Timer | `bed-wars-timer.mp4` | The element during a Bed Wars game, with no name visible. |
+| ✅ | Bed Wars Timer | `bed-wars-timer.mp4` | Done |
 | ⬜ | Resource Counter | `resource-counter.mp4` | Your total iron, gold, diamonds and emeralds. |
 | ⬜ | Armor Status | `armor-status.mp4` | Your armor and its durability. |
 
@@ -85,20 +85,20 @@ Before you film: play in a local world, close the chat, and check that no name, 
 |---|---|---|---|
 | ⬜ | Performance | `performance.mp4` | The test running, then its result. |
 | ⬜ | Discord | `discord.mp4` | The settings page of the module, not your Discord profile. |
-| ⬜ | Chat | `chat.mp4` | A few messages you typed yourself in a local world. |
+| ✅ | Chat | `chat.mp4` | Done |
 | ⬜ | Auto GG | `auto-gg.mp4` | The settings page of the module. |
-| ⬜ | Mini Games | `mini-games.mp4` | A few moves of chess, then blackjack and snake. |
+| ✅ | Mini Games | `mini-games.mp4` | Done |
 
 ## World
 
 | | Preview | File name | What it should show |
 |---|---|---|---|
-| ⬜ | Waypoints | `waypoints.mp4` | N on a block, then walk away from the beam. |
-| ⬜ | Time Changer | `time-changer.mp4` | The hour slider moving and the sky following. |
-| ⬜ | Sky | `sky.mp4` | Look up and change the style two or three times. |
+| ✅ | Waypoints | `waypoints.mp4` | Done |
+| ✅ | Time Changer | `time-changer.mp4` | Done |
+| ✅ | Sky | `sky.mp4` | Done |
 | ⬜ | Rain | `rain.mp4` | Walk on the wet ground and look at the reflections. |
 | ⬜ | Water | `water.mp4` | Walk along a shore, then look down into the water. |
-| ⬜ | Storm | `storm.mp4` | Look at the clouds until lightning strikes. |
+| ✅ | Storm | `storm.mp4` | Done |
 | ⬜ | Rainbow | `rainbow.mp4` | A great arc of color across the sky. |
 | ⬜ | Petals | `petals.mp4` | Petals that float and move aside as you pass. |
 | ⬜ | Snowflakes | `snowflakes.mp4` | Snowflakes floating around you. |
@@ -123,7 +123,7 @@ Before you film: play in a local world, close the chat, and check that no name, 
 | ⬜ | Entity Glow | `entity-glow.mp4` | Flame, vapor, halo or thin outline around entities. |
 | ⬜ | Orbit Aura | `orbit-aura.mp4` | Comets of light circle around entities. |
 | ⬜ | Particle Aura | `particle-aura.mp4` | Particles float around enemies, burst on hits. |
-| ⬜ | Hands | `hands.mp4` | First person, a few swings with different sizes. |
+| ✅ | Hands | `hands.mp4` | Done |
 | ⬜ | Smoke Hand | `smoke-hand.mp4` | Living smoke fills your hand and what it holds. |
 | ⬜ | Enchant Glint | `enchant-glint.mp4` | An enchanted sword in hand, changing the style. |
 | ⬜ | Item Physics | `item-physics.mp4` | Throw a few items and look at them on the ground. |
@@ -132,19 +132,19 @@ Before you film: play in a local world, close the chat, and check that no name, 
 | ⬜ | Stardust | `stardust.mp4` | Stars and pearls of light floating everywhere. |
 | ⬜ | Constellation | `constellation.mp4` | Large connected stars all around you. |
 | ⬜ | Shockwave | `shockwave.mp4` | Fall from a few blocks and watch the wave leave. |
-| ⬜ | Mist | `mist.mp4` | The whole world in a mist of your color. |
+| ✅ | Mist | `mist.mp4` | Done |
 | ⬜ | Haze | `haze.mp4` | A very soft veil of color over the distance. |
 | ⬜ | Light Cubes | `light-cubes.mp4` | Small glowing cubes that fly around you. |
 | ⬜ | Light Trails | `light-trails.mp4` | Small shooting lights and their trail. |
-| ⬜ | Chroma | `chroma.mp4` | Colors only around you, everything else in gray. |
-| ⬜ | Color Grading | `color-grading.mp4` | Saturation, contrast and warmth of the game. |
-| ⬜ | Cyberspace | `cyberspace.mp4` | The world as a glowing network with packets. |
+| ✅ | Chroma | `chroma.mp4` | Done |
+| ✅ | Color Grading | `color-grading.mp4` | Done |
+| ✅ | Cyberspace | `cyberspace.mp4` | Done |
 | ⬜ | Ground Grid | `ground-grid.mp4` | A large grid of light laid on the ground. |
 | ⬜ | Crosshair | `crosshair.mp4` | The editor, then the crosshair in a world. |
 | ⬜ | Fullbright | `fullbright.mp4` | Lights up everything, even at night and in caves. |
 | ⬜ | Low Fire | `low-fire.mp4` | First person, burning, with the flames low. |
 | ⬜ | Block Outline | `block-outline.mp4` | A glowing outline around the block you look at. |
-| ⬜ | Place Animation | `place-animation.mp4` | Place a row of blocks. |
+| ✅ | Place Animation | `place-animation.mp4` | Done |
 
 ## Movement
 
@@ -177,23 +177,23 @@ Before you film: play in a local world, close the chat, and check that no name, 
 | ⬜ | Stars | `stars.mp4` | Little stars behind you and with every hit. |
 | ⬜ | Magic Circle | `magic-circle.mp4` | Third person from above, standing still. |
 | ⬜ | Butterfly Knife | `butterfly-knife.mp4` | F, V and G, then a few hits. |
-| ⬜ | Sword Toss | `sword-toss.mp4` | Hold X for a few seconds. |
+| ✅ | Sword Toss | `sword-toss.mp4` | Done |
 | ⬜ | Wings | `wings.mp4` | Third person from the back, two or three styles. |
 
 ## Interface
 
 | | Preview | File name | What it should show |
 |---|---|---|---|
-| ⬜ | Theme | `theme.mp4` | Change the color of the menu. |
-| ⬜ | Opening | `opening.mp4` | The settings page of the module. |
+| ✅ | Theme | `theme.mp4` | Done |
+| ✅ | Opening | `opening.mp4` | Done |
 | ⬜ | Inventory | `inventory.mp4` | A cleaner inventory and chests. |
-| ⬜ | Menus | `menus.mp4` | The options screen. Not the main menu. |
+| ✅ | Menus | `menus.mp4` | Done |
 
 ## Settings
 
 | | Preview | File name | What it should show |
 |---|---|---|---|
-| ⬜ | Culling | `culling.mp4` | The settings page of the module. |
-| ⬜ | Texture Resolution | `texture-resolution.mp4` | A wall of blocks, changing the setting. |
-| ⬜ | Smart Disconnect | `smart-disconnect.mp4` | Escape, then the button that asks before you leave. |
-| ⬜ | No Loading Screens | `no-loading-screens.mp4` | Going through a portal without a loading screen. |
+| ✅ | Culling | `culling.mp4` | Done |
+| ✅ | Texture Resolution | `texture-resolution.mp4` | Done |
+| ✅ | Smart Disconnect | `smart-disconnect.mp4` | Done |
+| ✅ | No Loading Screens | `no-loading-screens.mp4` | Done |
