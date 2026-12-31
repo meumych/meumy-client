@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preload" href="assets/inter-semibold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#modules">Skip to the modules</a>
@@ -70,9 +70,9 @@
       <p>Press Right Shift in game. Scroll or drag to spin the categories, or just type the name of a module. Every setting has a preview that follows what you change.</p>
     </div>
     <div class="shots">
-      <div data-slot="In-game menu"></div>
-      <div data-slot="Main menu"></div>
-      <div data-slot="Live preview"></div>
+      <div data-slot="menu-in-game"></div>
+      <div data-slot="menu-settings"></div>
+      <div data-slot="menu-inventory"></div>
     </div>
     <div class="theme">
       <div>
@@ -93,7 +93,7 @@
       <button class="reset" id="reset" type="button">Reset layout</button>
     </div>
     <div class="hud-more">
-      <div data-slot="HUD editor"></div>
+      <div data-slot="hud-editor"></div>
       <p>In game, Right Ctrl opens the editor. Each element can also be resized, and the layout is saved in its own HUD configs, so changing your style never moves it.</p>
     </div>
   </section>
@@ -140,6 +140,6 @@
   <p>Meumy Client is a personal project. It is not affiliated with Mojang or Microsoft.</p>
 </footer>
 <noscript><p class="noscript">This page needs JavaScript to list the modules.</p></noscript>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=3"></script>
 </body>
 </html>

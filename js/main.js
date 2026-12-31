@@ -1,5 +1,5 @@
-import { categories, videos, configs, palettes } from './data.js';
-import { icons, flower } from './art.js';
+import { categories, scenes, configs, palettes, slug } from './data.js?v=3';
+import { icons, flower } from './art.js?v=3';
 
 const $ = (query) => document.querySelector(query);
 const root = document.documentElement;
@@ -10,38 +10,66 @@ const make = (tag, props = {}, ...children) => {
   return node;
 };
 
-/* ----- Videos: loaded and played only while they are on screen ----- */
+/* ----- Previews: whatever is in previews/ under the right name, played only while on screen ----- */
+const REPO = 'meumych/meumy-client', TYPES = ['mp4', 'webm', 'webp', 'gif', 'png', 'jpg', 'jpeg'];
+const isVideo = (file) => /\.(mp4|webm)$/i.test(file);
+
+/* GitHub gives the list of the folder. Without it, js/previews.js, written with the list in previews/README.md, is used */
+const files = fetch(`https://api.github.com/repos/${REPO}/contents/previews`, { signal: AbortSignal.timeout?.(4000) })
+  .then((answer) => (answer.ok ? answer.json() : Promise.reject(answer.status)))
+  .then((list) => list.map((file) => file.name))
+  .catch(() => import('./previews.js').then((list) => list.default))
+  .then((names) => {
+    const found = {};
+    for (const name of names) {
+      const [, base, type] = name.match(/^(.+)\.(\w+)$/) || [];
+      if (!base || !TYPES.includes(type.toLowerCase())) continue;
+      const key = slug(base), rank = (file) => TYPES.indexOf(file.split('.').pop().toLowerCase());
+      if (!found[key] || rank(name) < rank(found[key])) found[key] = name;
+    }
+    return found;
+  })
+  .catch(() => ({}));
+
 const watcher = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
-    if (!isIntersecting) target.pause();
-    else {
-      if (!target.src) target.src = target.dataset.src;
-      target.play().catch(() => {});
-    }
+    if (!isIntersecting) { target.pause(); continue; }
+    if (!target.src) target.src = target.dataset.src;
+    target.play().catch(() => {});
   }
 }, { rootMargin: '80px' });
 
-function video(file, name) {
-  const node = make('video', { muted: true, loop: true, playsInline: true, preload: 'none', controls: still });
-  node.dataset.src = `videos/${file}`;
-  node.setAttribute('aria-label', name);
-  if (!still) watcher.observe(node);
-  else node.src = node.dataset.src;
-  return node;
+/* Puts the preview in its place once it is really there; until then the empty place stays */
+async function fill(place, key, name, done = () => {}) {
+  const file = (await files)[key];
+  if (!file || !place) return;
+  const source = `previews/${encodeURIComponent(file)}`;
+  let node;
+  if (isVideo(file)) {
+    node = make('video', { muted: true, loop: true, playsInline: true, preload: 'metadata', controls: still });
+    node.setAttribute('aria-label', name);
+    node.dataset.src = source;
+    node.addEventListener('loadeddata', () => { node.classList.add('ready'); done(); }, { once: true });
+    if (still) node.src = source;
+  } else {
+    node = make('img', { alt: name, loading: 'lazy', decoding: 'async' });
+    node.addEventListener('load', () => { node.classList.add('ready'); done(); }, { once: true });
+    node.src = source;
+  }
+  node.className = 'preview';
+  node.addEventListener('error', () => node.remove());
+  place.prepend(node);
+  if (isVideo(file) && !still) watcher.observe(node);
 }
 
-function slot(name, file, caption = '', empty = 'Video coming soon') {
-  const frame = make('div', { className: 'frame' });
-  if (file) frame.append(video(file, name));
-  else {
-    frame.classList.add('empty');
-    frame.append(make('div', {}, make('b', { textContent: name }), make('span', { textContent: empty })));
-  }
+function slot(key, name, caption = '', empty = 'Preview coming soon') {
+  const frame = make('div', { className: 'frame empty' }, make('div', {}, make('b', { textContent: name }), make('span', { textContent: empty })));
+  fill(frame, key, name, () => frame.classList.remove('empty'));
   const figure = make('figure', { className: 'slot' }, frame);
   if (caption) figure.append(make('figcaption', { textContent: caption }));
   return figure;
 }
-for (const place of document.querySelectorAll('[data-slot]')) place.append(slot(place.dataset.slot, videos[place.dataset.slot]));
+for (const place of document.querySelectorAll('[data-slot]')) place.append(slot(place.dataset.slot, scenes[place.dataset.slot]));
 
 /* ----- Color: everything follows two values ----- */
 const swatches = $('#swatches');
@@ -176,7 +204,7 @@ function show(i) {
       if (button.getAttribute('aria-current') === 'true') return;
       for (const other of list.querySelectorAll('button')) other.removeAttribute('aria-current');
       button.setAttribute('aria-current', 'true');
-      $('#viewer').replaceChildren(slot(module.name, module.video, module.text, module.soon ? 'Module in progress' : undefined));
+      $('#viewer').replaceChildren(slot(slug(module.name), module.name, module.text, module.soon ? 'Module in progress' : undefined));
     };
     button.addEventListener('click', pick);
     button.addEventListener('focus', pick);
@@ -333,8 +361,8 @@ setInterval(tick, 500);
 const bands = $('#bands');
 configs.forEach((config, i) => {
   const [a, b] = config.colors;
-  const node = make('button', { className: 'band', type: 'button' }, make('div', {}, make('b', { textContent: config.name }), make('small', { textContent: config.video ? config.text : `${config.text}. Video coming soon.` })));
-  if (config.video) node.prepend(video(config.video, config.name));
+  const node = make('button', { className: 'band', type: 'button' }, make('div', {}, make('b', { textContent: config.name }), make('small', { textContent: config.text })));
+  fill(node, `config-${slug(config.name)}`, config.name);
   node.style.setProperty('--a', a);
   node.style.setProperty('--b', b);
   node.setAttribute('aria-expanded', i === 0);
