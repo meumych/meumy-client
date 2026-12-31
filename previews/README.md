@@ -2,7 +2,7 @@
 
 Drop files here and the site shows them by itself, about a minute later. A preview without a file keeps its empty place.
 
-**105 done, 9 missing.**
+**112 done, 2 missing.**
 
 ## How to add one
 
@@ -70,8 +70,8 @@ Before you film: play in a local world, close the chat, and check that no name, 
 | ✅ | Speedometer | `speedometer.mp4` | Done |
 | ✅ | Server Address | `server-address.mp4` | Done |
 | ✅ | Player Count | `player-count.mp4` | Done |
-| ⬜ | Combo Counter | `combo-counter.mp4` | Your hits in a row without being hit. |
-| ⬜ | Reach Display | `reach-display.mp4` | The distance of your last hit. |
+| ✅ | Combo Counter | `combo-counter.mp4` | Done |
+| ✅ | Reach Display | `reach-display.mp4` | Done |
 | ✅ | Bow Accuracy | `bow-accuracy.mp4` | Done |
 | ✅ | Throw Accuracy | `throw-accuracy.mp4` | Done |
 | ✅ | Boss Bar | `boss-bar.mp4` | Done |
@@ -110,7 +110,7 @@ Before you film: play in a local world, close the chat, and check that no name, 
 | ✅ | Skin Aura | `skin-aura.mp4` | Done |
 | ✅ | Energy Skin | `energy-skin.mp4` | Done |
 | ✅ | Smoke Skin | `smoke-skin.mp4` | Done |
-| ⬜ | Name Tags | `name-tags.mp4` | Stylish name tags, with the player's head. |
+| ✅ | Name Tags | `name-tags.mp4` | Done |
 | ⬜ | Hide Cape | `hide-cape.mp4` | Third person, with the cape, then without. |
 
 ## Render
@@ -151,7 +151,7 @@ Before you film: play in a local world, close the chat, and check that no name, 
 | | Preview | File name | What it should show |
 |---|---|---|---|
 | ✅ | Toggle Sprint | `toggle-sprint.mp4` | Done |
-| ⬜ | Toggle Sneak | `toggle-sneak.mp4` | Stay crouched with a single press. |
+| ✅ | Toggle Sneak | `toggle-sneak.mp4` | Done |
 
 ## Combat
 
@@ -163,7 +163,7 @@ Before you film: play in a local world, close the chat, and check that no name, 
 | ✅ | Crit Sparks | `crit-sparks.mp4` | Done |
 | ✅ | Bubbles | `bubbles.mp4` | Done |
 | ✅ | Sword Slash | `sword-slash.mp4` | Done |
-| ⬜ | Hit Color | `hit-color.mp4` | Hit a mob several times. |
+| ✅ | Hit Color | `hit-color.mp4` | Done |
 
 ## Cosmetics
 
@@ -172,7 +172,7 @@ Before you film: play in a local world, close the chat, and check that no name, 
 | ✅ | Halo | `halo.mp4` | Done |
 | ✅ | Horns | `horns.mp4` | Done |
 | ✅ | Karambit | `karambit.mp4` | Done |
-| ⬜ | Player Trail | `player-trail.mp4` | Third person, running in curves. |
+| ✅ | Player Trail | `player-trail.mp4` | Done |
 | ✅ | Jump Circle | `jump-circle.mp4` | Done |
 | ✅ | Stars | `stars.mp4` | Done |
 | ✅ | Magic Circle | `magic-circle.mp4` | Done |
@@ -186,7 +186,7 @@ Before you film: play in a local world, close the chat, and check that no name, 
 |---|---|---|---|
 | ✅ | Theme | `theme.mp4` | Done |
 | ✅ | Opening | `opening.mp4` | Done |
-| ⬜ | Inventory | `inventory.mp4` | A cleaner inventory and chests. |
+| ✅ | Inventory | `inventory.mp4` | Done |
 | ✅ | Menus | `menus.mp4` | Done |
 
 ## Settings
