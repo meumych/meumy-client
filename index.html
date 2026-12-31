@@ -12,13 +12,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preload" href="assets/inter-semibold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip" href="#modules">Skip to the modules</a>
 <div class="world" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas class="dust" aria-hidden="true"></canvas>
-<canvas class="pieces" aria-hidden="true"></canvas>
 
 <header class="bar">
   <a class="bar-logo" href="#top" aria-label="Meumy, back to top"><span class="word"></span></a>
@@ -51,8 +50,7 @@
 
   <section id="modules" class="modules">
     <div class="orbit" aria-label="Module categories" role="tablist">
-      <canvas class="flower petals" aria-hidden="true"></canvas>
-      <svg class="flower stamens" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
+      <svg class="flower" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
       <img class="orbit-cat" src="assets/cat.webp" width="392" height="452" alt="" loading="lazy">
     </div>
     <div class="orbit-title" aria-live="polite">
@@ -67,12 +65,9 @@
   </section>
 
   <section id="menus" class="menus">
-    <div class="head">
-      <div class="intro">
-        <h2>A menu that turns</h2>
-        <p>Press Right Shift in game. Scroll or drag to spin the categories, or just type the name of a module. Every setting has a preview that follows what you change.</p>
-      </div>
-      <div class="shape" data-shape="menus" aria-hidden="true"></div>
+    <div class="intro">
+      <h2>A menu that turns</h2>
+      <p>Press Right Shift in game. Scroll or drag to spin the categories, or just type the name of a module. Every setting has a preview that follows what you change.</p>
     </div>
     <div class="shots">
       <div data-slot="In-game menu"></div>
@@ -89,12 +84,9 @@
   </section>
 
   <section id="hud" class="hud">
-    <div class="head">
-      <div class="intro">
-        <h2>Drag it, drop it, merge it</h2>
-        <p>This is a small version of the HUD editor. Drag one element against another and they become a single bar. Right-click or double-tap one to pull it out.</p>
-      </div>
-      <div class="shape" data-shape="hud" aria-hidden="true"></div>
+    <div class="intro">
+      <h2>Drag it, drop it, merge it</h2>
+      <p>This is a small version of the HUD editor. Drag one element against another and they become a single bar. Right-click or double-tap one to pull it out.</p>
     </div>
     <div class="play" id="play">
       <div class="keys" id="keys" aria-hidden="true"></div>
@@ -107,12 +99,9 @@
   </section>
 
   <section id="configs" class="configs">
-    <div class="head">
-      <div class="intro">
-        <h2>Change everything at once</h2>
-        <p>A config keeps your modules and their settings under one name. Export it as a <code>.meumy</code> file, send it to a friend, import theirs. These come with the client.</p>
-      </div>
-      <div class="shape" data-shape="configs" aria-hidden="true"></div>
+    <div class="intro">
+      <h2>Change everything at once</h2>
+      <p>A config keeps your modules and their settings under one name. Export it as a <code>.meumy</code> file, send it to a friend, import theirs. These come with the client.</p>
     </div>
     <div class="bands" id="bands"></div>
     <div class="colors">
@@ -123,12 +112,9 @@
   </section>
 
   <section id="setup" class="setup">
-    <div class="head">
-      <div class="intro">
-        <h2>How it works</h2>
-        <p>Meumy Client is a Forge mod. It only changes what your own game draws, and other players do not see your effects.</p>
-      </div>
-      <div class="shape" data-shape="setup" aria-hidden="true"></div>
+    <div class="intro">
+      <h2>How it works</h2>
+      <p>Meumy Client is a Forge mod. It only changes what your own game draws, and other players do not see your effects.</p>
     </div>
     <div class="setup-grid">
       <ol>
@@ -154,6 +140,6 @@
   <p>Meumy Client is a personal project. It is not affiliated with Mojang or Microsoft.</p>
 </footer>
 <noscript><p class="noscript">This page needs JavaScript to list the modules.</p></noscript>
-<script type="module" src="js/main.js?v=2"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
