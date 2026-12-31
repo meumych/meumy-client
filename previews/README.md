@@ -2,7 +2,7 @@
 
 Drop files here and the site shows them by itself, about a minute later. A preview without a file keeps its empty place.
 
-**112 done, 2 missing.**
+**112 done, 0 missing.**
 
 ## How to add one
 
@@ -83,7 +83,7 @@ Before you film: play in a local world, close the chat, and check that no name, 
 
 | | Preview | File name | What it should show |
 |---|---|---|---|
-| ⬜ | Performance | `performance.mp4` | The test running, then its result. |
+| ✅ | Performance | `performance.mp4` | Done |
 | ✅ | Discord | `discord.mp4` | Done |
 | ✅ | Chat | `chat.mp4` | Done |
 | ✅ | Auto GG | `auto-gg.mp4` | Done |
@@ -111,7 +111,6 @@ Before you film: play in a local world, close the chat, and check that no name, 
 | ✅ | Energy Skin | `energy-skin.mp4` | Done |
 | ✅ | Smoke Skin | `smoke-skin.mp4` | Done |
 | ✅ | Name Tags | `name-tags.mp4` | Done |
-| ⬜ | Hide Cape | `hide-cape.mp4` | Third person, with the cape, then without. |
 
 ## Render
 
@@ -163,7 +162,6 @@ Before you film: play in a local world, close the chat, and check that no name, 
 | ✅ | Crit Sparks | `crit-sparks.mp4` | Done |
 | ✅ | Bubbles | `bubbles.mp4` | Done |
 | ✅ | Sword Slash | `sword-slash.mp4` | Done |
-| ✅ | Hit Color | `hit-color.mp4` | Done |
 
 ## Cosmetics
 

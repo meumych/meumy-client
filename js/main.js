@@ -1,5 +1,5 @@
-import { categories, scenes, configs, palettes, slug } from './data.js?v=3';
-import { icons, flower } from './art.js?v=3';
+import { categories, scenes, configs, palettes, slug } from './data.js?v=4';
+import { icons, flower } from './art.js?v=4';
 
 const $ = (query) => document.querySelector(query);
 const root = document.documentElement;
@@ -356,6 +356,20 @@ const tick = () => {
 const clock = () => { nodes.clock.value.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
 clock();
 setInterval(tick, 500);
+
+/* ----- Download: the .jar that is in download/, whatever its name ----- */
+fetch(`https://api.github.com/repos/${REPO}/contents/download`)
+  .then((answer) => (answer.ok ? answer.json() : answer.status === 404 ? [] : Promise.reject(answer.status)))
+  .then((list) => list.filter((file) => /\.jar$/i.test(file.name)).sort((a, b) => b.name.localeCompare(a.name, 'en', { numeric: true }))[0])
+  .then((jar) => jar && { url: jar.download_url, text: `${jar.name}, ${(jar.size / 1048576).toFixed(1)} MB` })
+  /* GitHub did not answer: the page of the folder always has the right file */
+  .catch(() => ({ url: `https://github.com/${REPO}/tree/main/download`, text: 'on GitHub' }))
+  .then((jar) => {
+    if (!jar) return;
+    $('#download').href = jar.url;
+    $('#download small').textContent = jar.text;
+    $('#download').hidden = false;
+  });
 
 /* ----- Configs ----- */
 const bands = $('#bands');

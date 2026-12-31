@@ -5,6 +5,7 @@ The page that presents Meumy Client, a cosmetic and PvP client for Minecraft 1.8
 ## Change it
 
 - Pictures and videos: drop them in [`previews/`](previews), its page lists every name. They show up by themselves.
+- New version of the mod: put the `.jar` in [`download/`](download), and delete the old one. The Download button follows by itself.
 - Modules, configs and palettes: `js/data.js`, one line each. Then run `node tools/list.mjs` to update the list of previews.
 - Look: `css/style.css`. Behavior: `js/main.js`. Icons and flower: `js/art.js`.
 

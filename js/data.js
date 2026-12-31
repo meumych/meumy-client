@@ -46,7 +46,6 @@ export const categories = [
     m('Chat', 'Your own font, colors and style for the chat'),
     m('Auto GG', 'Says gg when a Hypixel game ends'),
     m('Mini Games', 'Chess, blackjack and snake while you wait'),
-    m('Screenshots', 'Find and copy your screenshots', { soon: true }),
   ] },
   { name: 'World', icon: 'globe', text: 'Play with the world around you', modules: [
     m('Waypoints', 'Marks a block, a beam or a circle'),
@@ -64,8 +63,6 @@ export const categories = [
     m('Energy Skin', 'Waves of light rippling over your body'),
     m('Smoke Skin', 'Your body becomes smoke with glowing threads'),
     m('Name Tags', 'Stylish name tags, with the player\'s head'),
-    m('Hide Cape', 'Your cape disappears, only on your screen'),
-    m('Skin Layers', 'The second layer of the skin in relief', { soon: true }),
   ] },
   { name: 'Render', icon: 'eye', text: 'See the world in a new light', modules: [
     m('X-Ray', 'A glowing skeleton inside the body of players'),
@@ -108,7 +105,6 @@ export const categories = [
     m('Crit Sparks', 'Threads of light burst on critical hits'),
     m('Bubbles', 'A soap bubble grows on the enemy you hit'),
     m('Sword Slash', 'An arc of light follows your blade on every swing'),
-    m('Hit Color', 'The color of anything that takes a hit'),
   ] },
   { name: 'Cosmetics', icon: 'sparkles', text: 'Your style, from halos to butterfly knives', modules: [
     m('Halo', 'A ring or a hat of light on your head'),
