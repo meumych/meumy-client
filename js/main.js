@@ -1,9 +1,9 @@
 import { categories, videos, configs, palettes } from './data.js';
-import { icons, flower } from './art.js';
+import { icons, stamens } from './art.js?v=2';
+import { still, seen, title, wave, bloom, recolor, start } from './build.js?v=2';
 
 const $ = (query) => document.querySelector(query);
 const root = document.documentElement;
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const make = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children);
@@ -37,6 +37,7 @@ function slot(name, file, caption = '', empty = 'Video coming soon') {
     frame.classList.add('empty');
     frame.append(make('div', {}, make('b', { textContent: name }), make('span', { textContent: empty })));
   }
+  seen(frame);
   const figure = make('figure', { className: 'slot' }, frame);
   if (caption) figure.append(make('figcaption', { textContent: caption }));
   return figure;
@@ -52,6 +53,7 @@ function paint(first, second = shift(first)) {
     const [r, g, b] = [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2);
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   };
+  recolor('#' + [1, 3, 5].map((i) => Math.round(parseInt(first.slice(i, i + 2), 16) * 0.5 + 127).toString(16).padStart(2, '0')).join(''));
   root.style.setProperty('--on', (light(first) + light(second)) / 2 > 0.3 ? '#17101f' : '#fff');
   for (const button of document.querySelectorAll('[data-paint]')) button.setAttribute('aria-pressed', button.dataset.paint === first + second);
 }
@@ -65,7 +67,7 @@ function shift(hex) {
   return '#' + [5, 3, 1].map((n) => Math.round(part(n) * 255).toString(16).padStart(2, '0')).join('');
 }
 for (const [name, color] of [['Purple', '#9a33f5'], ['Pink', '#f5409f'], ['Red', '#f0364a'], ['Orange', '#ff8a2a'], ['Green', '#22c47a'], ['Blue', '#2f8cff']]) {
-  const button = make('button', { type: 'button', title: name, onclick: () => paint(color) });
+  const button = make('button', { type: 'button', title: name, onclick: (e) => wave(e, () => paint(color)) });
   button.setAttribute('aria-label', name);
   button.dataset.paint = color + shift(color);
   button.style.setProperty('--c', color);
@@ -91,7 +93,7 @@ cat.addEventListener('click', (e) => {
 
 /* ----- Orbit ----- */
 const orbit = $('.orbit');
-$('.flower').innerHTML = flower();
+$('.stamens').innerHTML = stamens;
 const count = categories.length, turn = (Math.PI * 2) / count;
 let chosen = 2, angle = chosen, moving = 0, last = 0;
 const planets = categories.map((category, i) => {
@@ -103,17 +105,20 @@ const planets = categories.map((category, i) => {
   orbit.append(node);
   return node;
 });
+/* Read once: asking for a size in the middle of a movement makes the browser lay out the page again */
+let room = orbit.clientWidth;
 function place() {
-  const wide = Math.min(orbit.clientWidth * 0.42, 400), small = orbit.clientWidth < 700;
+  const wide = Math.min(room * 0.42, 400) * (0.1 + 0.9 * spread), small = room < 700;
   planets.forEach((node, i) => {
     const a = (i - angle) * turn, near = (Math.cos(a) + 1) / 2;
-    const x = Math.sin(a) * wide, y = (small ? 6 : 10) + (near - 0.36) * (small ? 160 : 215);
-    node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${(0.42 + 0.58 * near ** 1.5).toFixed(3)})`;
-    node.style.opacity = (0.12 + 0.88 * near ** 1.4).toFixed(3);
+    const x = Math.sin(a) * wide, y = (small ? 6 : 10) + (near - 0.36) * (small ? 160 : 215) * spread;
+    node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${((0.42 + 0.58 * near ** 1.5) * (0.2 + 0.8 * spread)).toFixed(3)})`;
+    node.style.opacity = ((0.12 + 0.88 * near ** 1.4) * Math.min(1, spread * 1.4)).toFixed(3);
     node.style.zIndex = near > 0.45 ? 2 + Math.round(near * 10) : 0;
     let off = Math.abs((((i - angle) % count) + count) % count);
     off = Math.min(off, count - off);
-    node.style.setProperty('--lit', Math.max(0, 1 - off * 1.6).toFixed(3));
+    const lit = Math.max(0, 1 - off * 1.6).toFixed(2);
+    if (lit !== node.lit) node.style.setProperty('--lit', node.lit = lit);
   });
 }
 function spin(now) {
@@ -121,10 +126,20 @@ function spin(now) {
   last = now;
   angle += (goal - angle) * (1 - Math.exp(-step * 9));
   if (Math.abs(goal - angle) < 0.001) angle = goal;
+  const wanted = bloom.open ? 1 : 0;
+  spread += (wanted - spread) * (1 - Math.exp(-step * 5));
+  if (Math.abs(wanted - spread) < 0.002) spread = wanted;
   place();
-  moving = angle === goal ? 0 : requestAnimationFrame(spin);
+  moving = angle === goal && spread === wanted ? 0 : requestAnimationFrame(spin);
 }
-let goal = chosen;
+let goal = chosen, spread = still ? 1 : 0;
+bloom.change = () => {
+  orbit.classList.toggle('open', bloom.open);
+  // The categories turn as they leave the center
+  if (bloom.open) angle = goal - 1.6;
+  go();
+};
+orbit.classList.toggle('open', bloom.open);
 function go() {
   if (still) { angle = goal; place(); return; }
   if (!moving) { last = performance.now(); moving = requestAnimationFrame(spin); }
@@ -163,12 +178,12 @@ function show(i) {
   const category = categories[i];
   planets.forEach((node, n) => { node.setAttribute('aria-selected', n === i); node.tabIndex = n === i ? 0 : -1; });
   const ready = category.modules.filter((module) => !module.soon).length, soon = category.modules.length - ready;
-  $('#cat-name').textContent = category.name;
+  title($('#cat-name'), category.name);
   $('#cat-text').textContent = category.text;
   $('#cat-count').textContent = [ready && `${ready} module${ready > 1 ? 's' : ''}`, soon && `${soon} in progress`].filter(Boolean).join(', ');
   for (const node of $('.orbit-title').children) { node.style.animation = 'none'; void node.offsetWidth; node.style.animation = ''; }
   const list = $('#list');
-  list.replaceChildren(...category.modules.map((module) => {
+  list.replaceChildren(...category.modules.map((module, n) => {
     const name = make('b', { textContent: module.name });
     if (module.soon) name.append(make('i', { textContent: 'in progress' }));
     const button = make('button', { type: 'button', className: module.soon ? 'soon' : '' }, name, make('small', { textContent: module.text }));
@@ -182,13 +197,15 @@ function show(i) {
     button.addEventListener('focus', pick);
     button.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(); });
     button.pick = pick;
-    return make('li', {}, button);
+    const row = make('li', {}, button);
+    row.style.setProperty('--i', Math.min(n, 14));
+    return row;
   }));
   list.querySelector('button').pick();
 }
 show(chosen);
 place();
-addEventListener('resize', place);
+addEventListener('resize', () => { room = orbit.clientWidth; place(); });
 
 /* ----- HUD playground: same rules as the editor in game ----- */
 const play = $('#play');
@@ -290,6 +307,55 @@ function reset() {
   group(['pointer'], small ? 130 : 130, small ? 210 : 220);
 }
 reset();
+
+/* The first time, a hand shows how two elements merge */
+const hand = make('div', { className: 'hand' });
+hand.setAttribute('aria-hidden', 'true');
+hand.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 2.5l14 11.2-6.6.9 3.7 6.6-2.9 1.6-3.6-6.7L5 20.6z"/></svg>';
+let shown = false;
+const glide = (time, frame) => new Promise((done) => {
+  const from = performance.now();
+  requestAnimationFrame(function run(now) {
+    const t = Math.max(0, Math.min(1, (now - from) / time));
+    if (!shown) frame(t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
+    if (t < 1 && !shown) requestAnimationFrame(run);
+    else done();
+  });
+});
+const stop = () => { shown = true; hand.remove(); mark(null); for (const node of groups) if (!node.hold) node.classList.remove('drag'); };
+async function demo() {
+  await glide(1500, () => {});
+  const [bar, node] = groups;
+  if (shown || !node) return;
+  play.append(hand);
+  const at = (x, y) => { hand.style.transform = `translate(${x}px, ${y}px)`; };
+  const x0 = play.clientWidth * 0.72, y0 = play.clientHeight * 0.62, x1 = node.x + node.offsetWidth * 0.5, y1 = node.y + 28;
+  await glide(900, (t) => at(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t));
+  if (shown) return;
+  hand.classList.add('press');
+  node.classList.add('drag');
+  const nx = node.x, ny = node.y, tx = bar.x + bar.offsetWidth + 10, ty = bar.y + 3;
+  await glide(1100, (t) => {
+    put(node, nx + (tx - nx) * t, ny + (ty - ny) * t);
+    at(node.x + node.offsetWidth * 0.5, node.y + 28);
+    mark(target(node));
+  });
+  if (shown) return;
+  await glide(260, () => {});
+  if (shown) return;
+  const found = target(node);
+  mark(null);
+  node.classList.remove('drag');
+  if (found) merge(node, found);
+  hand.classList.remove('press');
+  hand.classList.add('gone');
+  await glide(500, () => {});
+  stop();
+}
+play.addEventListener('pointerdown', stop, { capture: true });
+play.addEventListener('keydown', stop, { capture: true });
+play.addEventListener('seen', () => { if (!still) demo(); });
+
 $('#reset').addEventListener('click', reset);
 addEventListener('resize', () => groups.forEach((node) => put(node, node.x, node.y)));
 play.addEventListener('pointermove', (e) => {
@@ -303,6 +369,7 @@ play.addEventListener('pointerdown', () => clicks.push(performance.now()));
 const keys = { KeyW: 'W', KeyA: 'A', KeyS: 'S', KeyD: 'D', Space: '' };
 const caps = Object.fromEntries(Object.entries(keys).map(([code, text]) => [code, make('i', { textContent: text })]));
 $('#keys').append(...Object.values(caps));
+Object.values(caps).forEach((cap, i) => cap.style.setProperty('--i', i));
 navigator.keyboard?.getLayoutMap?.().then((map) => {
   for (const code of ['KeyW', 'KeyA', 'KeyS', 'KeyD']) caps[code].textContent = (map.get(code) || keys[code]).toUpperCase();
 }).catch(() => {});
@@ -338,15 +405,17 @@ configs.forEach((config, i) => {
   node.style.setProperty('--a', a);
   node.style.setProperty('--b', b);
   node.setAttribute('aria-expanded', i === 0);
-  node.addEventListener('click', () => {
+  node.style.setProperty('--i', i);
+  node.addEventListener('click', (e) => {
     for (const other of bands.children) other.setAttribute('aria-expanded', other === node);
-    paint(b, a);
+    wave(e, () => paint(b, a));
   });
   bands.append(node);
 });
 $('#palette-count').textContent = palettes.length;
-$('#palettes').append(...palettes.map(([name, a, b]) => {
-  const node = make('button', { type: 'button', textContent: name, onclick: () => (a === b ? paint(a) : paint(a, b)) });
+$('#palettes').append(...palettes.map(([name, a, b], i) => {
+  const node = make('button', { type: 'button', textContent: name, onclick: (e) => wave(e, () => (a === b ? paint(a) : paint(a, b))) });
+  node.style.setProperty('--i', i);
   node.dataset.paint = a + (a === b ? shift(a) : b);
   node.setAttribute('aria-pressed', false);
   node.style.setProperty('--a', a);
@@ -357,52 +426,26 @@ $('#palettes').append(...palettes.map(([name, a, b]) => {
 /* ----- Scroll: black menu to colored world, and the current section ----- */
 const links = [...document.querySelectorAll('nav a')];
 const parts = links.map((link) => $(link.getAttribute('href')));
-let waiting = false;
+const steps = document.querySelectorAll('.setup li');
+/* Only what fades with the scroll: on the root, every element would be computed again */
+const fading = document.querySelectorAll('.world, .bar, .hero-text');
+let waiting = false, inside = -1;
 const onScroll = () => {
   waiting = false;
-  root.style.setProperty('--in', Math.max(0, Math.min(1, scrollY / (innerHeight * 0.75) - 0.15)).toFixed(3));
+  const now = Math.max(0, Math.min(1, scrollY / (innerHeight * 0.75) - 0.15)).toFixed(3);
+  // Sizes first, changes after
   const at = parts.findLastIndex((part) => part.getBoundingClientRect().top < innerHeight * 0.4);
+  const reached = [...steps].filter((step) => step.getBoundingClientRect().top < innerHeight * 0.74);
+  for (const step of reached) step.classList.add('lit');
+  if (now !== inside) for (const node of fading) node.style.setProperty('--in', inside = now);
   links.forEach((link, i) => link.classList.toggle('here', i === at));
 };
 addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
 
-/* ----- Dust that drifts away from the pointer ----- */
-const canvas = $('.dust'), pen = canvas.getContext('2d');
-let motes = [], mouse = { x: -999, y: -999 }, before = 0;
-function size() {
-  const scale = Math.min(devicePixelRatio, 2);
-  canvas.width = innerWidth * scale;
-  canvas.height = innerHeight * scale;
-  pen.setTransform(scale, 0, 0, scale, 0, 0);
-  const wanted = Math.min(70, Math.round((innerWidth * innerHeight) / 17000));
-  while (motes.length < wanted) motes.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 0.5 + Math.random() * 1.2, a: 0.15 + Math.random() * 0.5, vx: 0, vy: 0, up: 3 + Math.random() * 9, t: Math.random() * 7 });
-  motes.length = wanted;
-  if (still) draw(0);
-}
-function draw(step) {
-  pen.clearRect(0, 0, innerWidth, innerHeight);
-  pen.fillStyle = '#fff';
-  for (const p of motes) {
-    const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-    if (d < 130 && d > 0) { const f = (1 - d / 130) * 240 * step; p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
-    const calm = Math.exp(-step * 1.8);
-    p.vx *= calm; p.vy *= calm; p.t += step;
-    p.x = (p.x + (p.vx + Math.sin(p.t * 0.6) * 5) * step + innerWidth) % innerWidth;
-    p.y = (p.y + (p.vy - p.up) * step + innerHeight) % innerHeight;
-    pen.globalAlpha = p.a * (0.7 + 0.3 * Math.sin(p.t * 1.3));
-    pen.beginPath();
-    pen.arc(p.x, p.y, p.r, 0, 7);
-    pen.fill();
-  }
-}
-size();
-addEventListener('resize', size);
-if (!still) {
-  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') mouse = { x: e.clientX, y: e.clientY }; }, { passive: true });
-  requestAnimationFrame(function loop(now) {
-    draw(Math.min((now - before) / 1000, 0.05));
-    before = now;
-    requestAnimationFrame(loop);
-  });
-}
+/* ----- Everything that builds itself ----- */
+for (const node of document.querySelectorAll('.intro h2')) title(node);
+for (const node of document.querySelectorAll('h2, .intro p, .theme, .play, .bands, .colors, .list, .orbit-title, .setup dl, footer .word')) seen(node);
+document.querySelectorAll('.swatches > *').forEach((node, i) => node.style.setProperty('--i', i));
+document.querySelectorAll('.setup dl div').forEach((node, i) => node.style.setProperty('--i', i));
+start();

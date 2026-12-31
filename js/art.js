@@ -23,23 +23,34 @@ const PETALS = [
 ];
 const STAMENS = [[-84, .52], [-50, .42], [55, .46], [98, .62], [122, .6], [165, .56], [-165, .58], [-140, .62]];
 
-export function flower() {
-  let clips = '', petals = '', stamens = '';
-  const at = (angle, along, side = 0) => {
-    const a = (angle * Math.PI) / 180;
-    return [Math.sin(a) * along + Math.cos(a) * side, -Math.cos(a) * along + Math.sin(a) * side].map((v) => v.toFixed(1)).join(' ');
-  };
-  PETALS.forEach(([angle, length, width, strength, word], i) => {
-    const l = length * 470, w = width * 470;
-    const d = `M0 0C${at(angle, l * .22, -w)} ${at(angle, l * .68, -w)} ${at(angle, l)}C${at(angle, l * .68, w)} ${at(angle, l * .22, w)} 0 0Z`;
-    clips += `<clipPath id="p${i}"><path d="${d}"/></clipPath>`;
-    let lines = '';
-    for (let y = -470; y < 470; y += 24) lines += `<tspan x="-500" y="${y}">${word.repeat(Math.ceil(92 / word.length))}</tspan>`;
-    petals += `<path d="${d}" stroke-opacity="${strength}"/><g clip-path="url(#p${i})"><text opacity="${strength * .55}">${lines}</text></g>`;
-  });
-  for (const [angle, length] of STAMENS) {
-    const [x, y] = at(angle, length * 470).split(' ');
-    stamens += `<path class="stamen" d="M0 0Q${at(angle - 8, length * 260)} ${x} ${y}"/><circle cx="${x}" cy="${y}" r="9"/>`;
-  }
-  return `<defs>${clips}</defs>${petals}<g class="sway">${stamens}</g>`;
-}
+const at = (angle, along, side = 0) => {
+  const a = (angle * Math.PI) / 180;
+  return [Math.sin(a) * along + Math.cos(a) * side, -Math.cos(a) * along + Math.sin(a) * side].map((v) => v.toFixed(1)).join(' ');
+};
+/* In a 1000 x 1000 square around 0 0 */
+export const petals = PETALS.map(([angle, length, width, strength, word]) => {
+  const l = length * 470, w = width * 470;
+  return { word, strength, d: `M0 0C${at(angle, l * .22, -w)} ${at(angle, l * .68, -w)} ${at(angle, l)}C${at(angle, l * .68, w)} ${at(angle, l * .22, w)} 0 0Z` };
+});
+export const stamens = STAMENS.map(([angle, length]) => {
+  const [x, y] = at(angle, length * 470).split(' ');
+  return `<path class="stamen" d="M0 0Q${at(angle - 8, length * 260)} ${x} ${y}"/><circle cx="${x}" cy="${y}" r="9"/>`;
+}).join('');
+
+/* Drawings made of dots beside the titles, in a 200 x 200 square */
+const loop = (x, y, r, q = r) => `M${x - r} ${y}a${r} ${q} 0 1 1 ${r * 2} 0a${r} ${q} 0 1 1 ${-r * 2} 0`;
+const card = (x, y, w, h, r, turn = 0) => {
+  const a = (turn * Math.PI) / 180, cx = x + w / 2, cy = y + h / 2;
+  const at = (px, py) => `${(cx + (px - cx) * Math.cos(a) - (py - cy) * Math.sin(a)).toFixed(1)} ${(cy + (px - cx) * Math.sin(a) + (py - cy) * Math.cos(a)).toFixed(1)}`;
+  return `M${at(x + r, y)}L${at(x + w - r, y)}Q${at(x + w, y)} ${at(x + w, y + r)}L${at(x + w, y + h - r)}Q${at(x + w, y + h)} ${at(x + w - r, y + h)}L${at(x + r, y + h)}Q${at(x, y + h)} ${at(x, y + h - r)}L${at(x, y + r)}Q${at(x, y)} ${at(x + r, y)}`;
+};
+export const shapes = {
+  // The orbit and its categories, around two ears
+  menus: loop(100, 112, 92, 40) + loop(100, 152, 21) + loop(26, 136, 14) + loop(174, 136, 14) + loop(20, 92, 8) + loop(180, 92, 8) + 'M66 92L62 34L88 54Q100 50 112 54L138 34L134 92',
+  // A merged bar and four keys
+  hud: card(6, 26, 188, 42, 16) + 'M70 26L70 68M132 26L132 68' + card(80, 92, 40, 40, 10) + card(34, 138, 40, 40, 10) + card(80, 138, 40, 40, 10) + card(126, 138, 40, 40, 10),
+  // Three cards, fanned out
+  configs: card(18, 50, 72, 108, 12, -16) + card(110, 50, 72, 108, 12, 16) + card(61, 30, 78, 118, 12) + loop(100, 78, 17) + 'M80 118L120 118M88 130L112 130',
+  // The Shift key
+  setup: card(14, 22, 172, 150, 26) + card(36, 34, 128, 112, 18) + 'M100 54L134 90L115 90L115 122L85 122L85 90L66 90L100 54',
+};
