@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meumy Client: a cosmetic client for Minecraft 1.8.9</title>
+<meta name="description" content="A cosmetic and PvP client for Minecraft 1.8.9: skies, auras, wings, knives, and a HUD you arrange by hand.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Meumy Client">
+<meta property="og:description" content="A cosmetic and PvP client for Minecraft 1.8.9.">
+<meta property="og:image" content="https://meumych.github.io/meumy-client/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/inter-semibold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#modules">Skip to the modules</a>
+<div class="world" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas class="dust" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="bar-logo" href="#top" aria-label="Meumy, back to top"><span class="word"></span></a>
+  <nav aria-label="Sections">
+    <a href="#modules">Modules</a>
+    <a href="#menus">Menus</a>
+    <a href="#hud">HUD</a>
+    <a href="#configs">Configs</a>
+    <a href="#setup">Setup</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="word hero-word"><span class="sr">Meumy Client</span></h1>
+      <p class="lead">A cosmetic and PvP client for Minecraft 1.8.9. Change the sky, wear wings of light, and put every number exactly where you want it.</p>
+      <ul class="hero-menu">
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#hud">HUD editor</a></li>
+        <li><a href="#configs">Configs</a></li>
+        <li><a href="#setup">Setup</a></li>
+      </ul>
+    </div>
+    <button class="cat" type="button" aria-label="Color the cat" aria-pressed="false">
+      <img class="cat-gray" src="assets/cat.webp" width="392" height="452" alt="A calico cat with round glasses and a purple knitted axolotl hat">
+      <img class="cat-color" src="assets/cat.webp" width="392" height="452" alt="">
+    </button>
+  </section>
+
+  <section id="modules" class="modules">
+    <div class="orbit" aria-label="Module categories" role="tablist">
+      <svg class="flower" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
+      <img class="orbit-cat" src="assets/cat.webp" width="392" height="452" alt="" loading="lazy">
+    </div>
+    <div class="orbit-title" aria-live="polite">
+      <h2 id="cat-name">World</h2>
+      <p id="cat-text"></p>
+      <p class="pill" id="cat-count"></p>
+    </div>
+    <div class="browser" id="panel" role="tabpanel" aria-labelledby="cat-name">
+      <div class="viewer" id="viewer"></div>
+      <ul class="list" id="list"></ul>
+    </div>
+  </section>
+
+  <section id="menus" class="menus">
+    <div class="intro">
+      <h2>A menu that turns</h2>
+      <p>Press Right Shift in game. Scroll or drag to spin the categories, or just type the name of a module. Every setting has a preview that follows what you change.</p>
+    </div>
+    <div class="shots">
+      <div data-slot="In-game menu"></div>
+      <div data-slot="Main menu"></div>
+      <div data-slot="Live preview"></div>
+    </div>
+    <div class="theme">
+      <div>
+        <h3>One color runs all of it</h3>
+        <p>Pick a color and the whole menu follows. It works on this page too.</p>
+      </div>
+      <div class="swatches" id="swatches"></div>
+    </div>
+  </section>
+
+  <section id="hud" class="hud">
+    <div class="intro">
+      <h2>Drag it, drop it, merge it</h2>
+      <p>This is a small version of the HUD editor. Drag one element against another and they become a single bar. Right-click or double-tap one to pull it out.</p>
+    </div>
+    <div class="play" id="play">
+      <div class="keys" id="keys" aria-hidden="true"></div>
+      <button class="reset" id="reset" type="button">Reset layout</button>
+    </div>
+    <div class="hud-more">
+      <div data-slot="HUD editor"></div>
+      <p>In game, Right Ctrl opens the editor. Each element can also be resized, and the layout is saved in its own HUD configs, so changing your style never moves it.</p>
+    </div>
+  </section>
+
+  <section id="configs" class="configs">
+    <div class="intro">
+      <h2>Change everything at once</h2>
+      <p>A config keeps your modules and their settings under one name. Export it as a <code>.meumy</code> file, send it to a friend, import theirs. These come with the client.</p>
+    </div>
+    <div class="bands" id="bands"></div>
+    <div class="colors">
+      <h3>The Colors collection</h3>
+      <p><span id="palette-count"></span> more configs, one for each palette. Pick one to try its colors here.</p>
+      <div class="palettes" id="palettes"></div>
+    </div>
+  </section>
+
+  <section id="setup" class="setup">
+    <div class="intro">
+      <h2>How it works</h2>
+      <p>Meumy Client is a Forge mod. It only changes what your own game draws, and other players do not see your effects.</p>
+    </div>
+    <div class="setup-grid">
+      <ol>
+        <li><h3>Install Forge for Minecraft 1.8.9</h3><p>The client is made for this version only.</p></li>
+        <li><h3>Put the mod in your mods folder</h3><p>It is built to run next to OptiFine, Patcher and Phosphor.</p></li>
+        <li><h3>Press Right Shift in a world</h3><p>Turn on a module, open it, and change its settings while you watch.</p></li>
+      </ol>
+      <dl>
+        <div><dt><kbd>Right Shift</kbd></dt><dd>Open the menu</dd></div>
+        <div><dt><kbd>Right Ctrl</kbd></dt><dd>Open the HUD editor</dd></div>
+        <div><dt><kbd>X</kbd></dt><dd>Hold to toss your sword</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Inspect your knife</dd></div>
+        <div><dt><kbd>V</kbd></dt><dd>Play with your knife</dd></div>
+        <div><dt><kbd>G</kbd></dt><dd>Throw the butterfly knife</dd></div>
+      </dl>
+    </div>
+    <p class="note">Each server has its own rules about mods. Check them before you play with this one.</p>
+  </section>
+</main>
+
+<footer>
+  <span class="word"></span>
+  <p>Meumy Client is a personal project. It is not affiliated with Mojang or Microsoft.</p>
+</footer>
+<noscript><p class="noscript">This page needs JavaScript to list the modules.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
