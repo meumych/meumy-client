@@ -24,6 +24,8 @@ export const categories = [
     m('Coordinates', 'Your position and the way you face'),
     m('Compass', 'A strip or a dial, with degrees'),
     m('Potion Effects', 'Your effects and the time they have left'),
+    m('Inventory HUD', 'Your inventory, small, without opening it'),
+    m('Resource Counter', 'Your total iron, gold, diamonds and emeralds'),
     m('Music', 'The song playing on Spotify'),
     m('HUD Style', 'Background, outline and shadow of every element'),
     m('Armor Status', 'The state of your armor and weapon', { soon: true }),
@@ -31,7 +33,7 @@ export const categories = [
   { name: 'Utility', icon: 'wrench', text: 'The small tools you use every day', modules: [
     m('Performance', 'Tests your PC and suggests the fastest settings'),
     m('Discord', 'Shows Meumy Client on your Discord profile'),
-    m('Chat', 'A longer chat that reads better', { soon: true }),
+    m('Chat', 'Your own font, colors and style for the chat'),
     m('Screenshots', 'Find and copy your captures', { soon: true }),
   ] },
   { name: 'World', icon: 'globe', text: 'Play with the world around you', modules: [
@@ -45,7 +47,9 @@ export const categories = [
   { name: 'Player', icon: 'user', text: 'Everything about your character', modules: [
     m('Skin Aura', 'An aura of light and liquid ribbons around you'),
     m('Energy Skin', 'Waves of light rolling over your body'),
+    m('Smoke Skin', 'Smoke and bright waves cover your body'),
     m('Name Tags', 'Styled names, with the head of the player'),
+    m('Hide Cape', 'Your cape disappears, only on your screen'),
     m('Skin Layers', 'The outer layer of your skin in 3D', { soon: true }),
   ] },
   { name: 'Render', icon: 'eye', text: 'See the world in another light', modules: [
@@ -54,6 +58,8 @@ export const categories = [
     m('Disintegration', 'Defeated enemies leave in glowing particles'),
     m('Entity Glow', 'Flame, vapor, halo or a thin outline around entities'),
     m('Orbit Aura', 'Comets of light circling players and mobs'),
+    m('Particle Aura', 'Particles float around enemies, burst on hits'),
+    m('Smoke Hand', 'Smoke and bright waves fill your hand and item'),
     m('Item Mist', 'A glowing mist follows the item you hold'),
     m('Motes', 'Small orbs of light floating in the air'),
     m('Stardust', 'Stars and pearls of light, everywhere'),
@@ -64,10 +70,12 @@ export const categories = [
     m('Light Cubes', 'Small glowing cubes flying around you'),
     m('Light Trails', 'Little shooting lights and their trails'),
     m('Chroma', 'Color only around you, the rest in gray'),
+    m('Color Grading', 'Saturation, contrast and warmth of the whole game'),
     m('Cyberspace', 'The world redrawn as a network of light'),
     m('Ground Grid', 'A wide grid of light laid on the ground'),
     m('Crosshair', 'Your crosshair, drawn the way you want'),
     m('Fullbright', 'Lights up everything, even caves at night'),
+    m('Low Fire', 'Lower and nicer flames when you burn'),
     m('Block Outline', 'A glowing outline on the block you aim at'),
     m('Place Animation', 'Blocks grow into place when you put them down'),
   ] },
@@ -79,6 +87,7 @@ export const categories = [
     m('Hit Glow', 'A glow in the shape of your enemy grows when you hit'),
     m('Ripple', 'A circle spreads over the enemy you hit'),
     m('Crit Sparks', 'Threads of light on every critical hit'),
+    m('Bubbles', 'A soap bubble grows on the enemy you hit'),
     m('Sword Slash', 'An arc of light follows your blade'),
     m('Hit Color', 'The color of the players you hit', { soon: true }),
     m('Combo Counter', 'How many hits you chained', { soon: true }),
@@ -92,6 +101,7 @@ export const categories = [
     m('Butterfly Knife', 'An animated balisong, with tricks and throws'),
     m('Sword Toss', 'Hold a key and your sword spins in the air'),
     m('Player Trail', 'A trail of light that follows you'),
+    m('Stars', 'Little stars behind you and with every hit'),
     m('Jump Circle', 'A ring of light on the ground at each jump'),
     m('Magic Circle', 'A circle of glowing runes turning under your feet'),
   ] },
@@ -117,6 +127,7 @@ export const configs = [
   { name: 'Winter', colors: ['#E4F5FF', '#7CCBFF'], text: 'Snowflakes, wet ground and ice', video: '' },
   { name: 'Liquid Gold', colors: ['#FFE6A8', '#FFB52E'], text: 'Golden filaments, petals and rain', video: '' },
   { name: 'Silver', colors: ['#DCEBF8', '#93A5B8'], text: 'Waves of light over a ground grid', video: '' },
+  { name: 'Dark Mist', colors: ['#FFFFFF', '#8E95A6'], text: 'A smoke hand and white dust in the dark', video: '' },
 ];
 
 /* The "Colors" collection: name, first color, second color. */
