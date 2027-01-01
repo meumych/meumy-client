@@ -1,5 +1,5 @@
-import { categories, scenes, configs, palettes, slug } from './data.js?v=4';
-import { icons, flower } from './art.js?v=4';
+import { categories, scenes, configs, palettes, slug } from './data.js?v=5';
+import { icons, flower } from './art.js?v=5';
 
 const $ = (query) => document.querySelector(query);
 const root = document.documentElement;

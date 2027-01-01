@@ -62,6 +62,7 @@ export const categories = [
     m('Skin Aura', 'An aura of light and liquid ribbons around you'),
     m('Energy Skin', 'Waves of light rippling over your body'),
     m('Smoke Skin', 'Your body becomes smoke with glowing threads'),
+    m('3D Skin', 'The second layer of your skin in real 3D pixels'),
     m('Name Tags', 'Stylish name tags, with the player\'s head'),
   ] },
   { name: 'Render', icon: 'eye', text: 'See the world in a new light', modules: [

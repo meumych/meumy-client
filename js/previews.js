@@ -1,5 +1,6 @@
 /* Written by tools/list.mjs. Only used when GitHub does not answer. */
 export default [
+  "3d-skin.mp4",
   "armor-status.mp4",
   "auto-gg.mp4",
   "bed-wars-timer.mp4",

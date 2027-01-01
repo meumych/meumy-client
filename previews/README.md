@@ -2,7 +2,7 @@
 
 Drop files here and the site shows them by itself, about a minute later. A preview without a file keeps its empty place.
 
-**112 done, 0 missing.**
+**113 done, 0 missing.**
 
 ## How to add one
 
@@ -110,6 +110,7 @@ Before you film: play in a local world, close the chat, and check that no name, 
 | ✅ | Skin Aura | `skin-aura.mp4` | Done |
 | ✅ | Energy Skin | `energy-skin.mp4` | Done |
 | ✅ | Smoke Skin | `smoke-skin.mp4` | Done |
+| ✅ | 3D Skin | `3d-skin.mp4` | Done |
 | ✅ | Name Tags | `name-tags.mp4` | Done |
 
 ## Render
